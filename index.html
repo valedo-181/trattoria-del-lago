@@ -101,6 +101,12 @@
   .cream .btn-line:hover{background:#121212;border-color:#121212;color:#F9F6F0}
   .btn-dark{background:#121212;color:#F9F6F0}
   .btn-dark:hover{background:#2A1D16}
+  .btn-cmd{border:1px solid #C5A059;color:#C5A059;background:rgba(18,18,18,.55);backdrop-filter:blur(8px);text-decoration:none}
+  .btn-cmd:hover{background:#C5A059;color:#121212}
+  #top .btn-cmd{min-height:44px;padding:.6rem 1rem;font-size:.74rem;white-space:nowrap}
+  #top .logo,#top .round{flex-shrink:0}
+  @media(max-width:359px){#top .btn-cmd{display:none}}
+  @media(min-width:640px){#top>div{gap:.75rem}#top .btn-cmd{min-height:48px;padding:.8rem 1.4rem;font-size:.82rem}}
   .top-cta{display:none}#fab{display:inline-flex}
   @media(min-width:640px){.top-cta{display:inline-flex}#fab{display:none}}
 
@@ -154,6 +160,9 @@
   #menu .m-foot .addr{color:#F9F6F0}
   #menu .m-act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
   #menu .m-act .btn{min-height:44px;padding:.7rem 1.3rem}
+  #menu .m-btns{display:flex;gap:.5rem;width:100%}
+  @media(max-width:639px){#menu .m-btns .btn{padding:.6rem .7rem;font-size:.7rem;letter-spacing:.1em;white-space:nowrap}#menu .m-btns .btn-or{flex:1}}
+  @media(min-width:640px){#menu .m-btns{width:auto;gap:.6rem}}
   #menu .m-langs{display:flex;gap:.2rem}
   #menu .m-foot p{white-space:nowrap}
   @media(min-width:640px){#menu .m-act{justify-content:space-between}}
@@ -209,7 +218,8 @@
   <a href="#accueil" class="logo" data-go="0" aria-label="Trattoria del Lago, retour à l'accueil">
     <img src="marque/svg/logo-horizontal-sombre.svg" alt="Trattoria del Lago" class="h-14 w-auto drop-shadow-[0_1px_12px_rgba(0,0,0,.55)] sm:h-[68px]">
   </a>
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2">
+    <a class="btn btn-cmd" href="https://go.rebornsense.com/order/trattoria-del-lago" target="_blank" rel="noopener" data-i18n="cta.commander">Commander</a>
     <button class="btn btn-or top-cta" data-open="resa" data-i18n="cta.reserver">Réserver une table</button>
     <button id="burger" class="round" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16M8 12h12M4 16h16"/></svg>
@@ -247,7 +257,10 @@
           <div class="m-langs" role="group" aria-label="Langue">
             <button class="lang" data-lang="fr">FR</button><button class="lang" data-lang="de">DE</button><button class="lang" data-lang="en">EN</button>
           </div>
-          <button class="btn btn-or" data-open="resa" data-i18n="cta.reserver">Réserver une table</button>
+          <div class="m-btns">
+            <a class="btn btn-cmd" href="https://go.rebornsense.com/order/trattoria-del-lago" target="_blank" rel="noopener" data-i18n="cta.commander">Commander</a>
+            <button class="btn btn-or" data-open="resa" data-i18n="cta.reserver">Réserver une table</button>
+          </div>
         </div>
       </div>
     </div>
@@ -861,11 +874,11 @@
   /* ---------- Langues FR / DE / EN (navigation, accueil, boutons) ---------- */
   const I18N = {
     de: { 'nav.carte': 'Speisekarte', 'nav.aperitivo': 'Aperitivo', 'nav.histoire': 'Unsere Geschichte', 'nav.galerie': 'Galerie', 'nav.evenements': 'Events', 'nav.infos': 'Öffnungszeiten & Anfahrt', 'nav.contact': 'Kontakt',
-      'cta.reserver': 'Tisch reservieren', 'cta.demander': 'Tisch anfragen', 'cta.carte': 'Speisekarte ansehen',
+      'cta.reserver': 'Tisch reservieren', 'cta.commander': 'Bestellen', 'cta.demander': 'Tisch anfragen', 'cta.carte': 'Speisekarte ansehen',
       'hero.titre': 'Echtes Italien, direkt am Neuenburgersee.', 'hero.sous': 'Jeden Morgen frisch gerollte Pasta, saisonale Produkte und ein Hauch Dolce Vita, wenn die Sonne über dem See untergeht.',
       'hero.midi': 'Mittag', 'hero.apero': 'ab 16.30 Uhr', 'hero.soir': 'Abend' },
     en: { 'nav.carte': 'Menu', 'nav.aperitivo': 'Aperitivo', 'nav.histoire': 'Our Story', 'nav.galerie': 'Gallery', 'nav.evenements': 'Events', 'nav.infos': 'Hours & directions', 'nav.contact': 'Contact',
-      'cta.reserver': 'Book a table', 'cta.demander': 'Request a table', 'cta.carte': 'See the menu',
+      'cta.reserver': 'Book a table', 'cta.commander': 'Order', 'cta.demander': 'Request a table', 'cta.carte': 'See the menu',
       'hero.titre': 'Authentic Italy, facing Lake Neuchâtel.', 'hero.sous': 'Fresh pasta rolled every morning, seasonal produce and a touch of dolce vita as the sun sets over the water.',
       'hero.midi': 'Lunch', 'hero.apero': 'from 4:30 pm', 'hero.soir': 'Dinner' }
   };
