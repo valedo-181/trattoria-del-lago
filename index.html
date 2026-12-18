@@ -109,6 +109,9 @@
   @media(min-width:640px){#top>div{gap:.75rem}#top .btn-cmd{min-height:48px;padding:.8rem 1.4rem;font-size:.82rem}}
   .top-cta{display:none}#fab{display:inline-flex}
   @media(min-width:640px){.top-cta{display:inline-flex}#fab{display:none}}
+  /* Widget de réservation Reborn : il a son propre bouton flottant, on masque le nôtre et on l'habille aux couleurs du site */
+  body:has(.rbw-fab) #fab{display:none}
+  .rbw-fab,.rbw-peek-cta,.rbw-peek-head .rbw-fab-icon{background:#C5A059!important;color:#121212!important}
 
   /* ---------- En-tête minimal ---------- */
   #top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.25rem,3vw,2.5rem);pointer-events:none}
@@ -793,6 +796,9 @@
   $$('[data-open]').forEach(b => b.addEventListener('click', () => {
     menu(false);
     const c = b.dataset.open;
+    /* Réservation de table : widget Reborn s'il est chargé, sinon notre formulaire */
+    const rbw = document.querySelector('.rbw-fab');
+    if (c === 'resa' && !b.dataset.event && rbw) return rbw.click();
     if (c === 'resa') preparerResa(!!b.dataset.event);
     if (c === 'carte') { afficherCarte(b.dataset.tab || 'Antipasti'); return ouvrir('carteModal'); }
     ouvrir(c);
@@ -908,5 +914,7 @@
   mode();
 }
 </script>
+<!-- Widget de réservation en ligne (Reborn) -->
+<script src="https://go.rebornsense.com/embed/reborn-reservations.js" data-shop="trattoria-del-lago" data-lang="fr" data-scroll-reveal="true" async></script>
 </body>
 </html>
