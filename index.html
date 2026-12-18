@@ -107,11 +107,10 @@
   #top .logo,#top .round{flex-shrink:0}
   @media(max-width:359px){#top .btn-cmd{display:none}}
   @media(min-width:640px){#top>div{gap:.75rem}#top .btn-cmd{min-height:48px;padding:.8rem 1.4rem;font-size:.82rem}}
-  .top-cta{display:none}#fab{display:inline-flex}
-  @media(min-width:640px){.top-cta{display:inline-flex}#fab{display:none}}
-  /* Widget de réservation Reborn : il a son propre bouton flottant, on masque le nôtre et on l'habille aux couleurs du site */
-  body:has(.rbw-fab) #fab{display:none}
+  /* Widget de réservation Reborn : son bouton flottant aux couleurs du site */
   .rbw-fab,.rbw-peek-cta,.rbw-peek-head .rbw-fab-icon{background:#C5A059!important;color:#121212!important}
+  /* Écran partagé (grand écran) : la page ne défile pas, donc on affiche le bouton du widget d'emblée */
+  body.ms .rbw-fab.rbw-fab--hidden{opacity:1;pointer-events:auto;transform:none}
 
   /* ---------- En-tête minimal ---------- */
   #top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.25rem,3vw,2.5rem);pointer-events:none}
@@ -164,7 +163,7 @@
   #menu .m-act{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem}
   #menu .m-act .btn{min-height:44px;padding:.7rem 1.3rem}
   #menu .m-btns{display:flex;gap:.5rem;width:100%}
-  @media(max-width:639px){#menu .m-btns .btn{padding:.6rem .7rem;font-size:.7rem;letter-spacing:.1em;white-space:nowrap}#menu .m-btns .btn-or{flex:1}}
+  @media(max-width:639px){#menu .m-btns .btn{padding:.6rem .7rem;font-size:.7rem;letter-spacing:.1em;white-space:nowrap}#menu .m-btns .btn{flex:1}}
   @media(min-width:640px){#menu .m-btns{width:auto;gap:.6rem}}
   #menu .m-langs{display:flex;gap:.2rem}
   #menu .m-foot p{white-space:nowrap}
@@ -223,7 +222,6 @@
   </a>
   <div class="flex items-center gap-2">
     <a class="btn btn-cmd" href="https://go.rebornsense.com/order/trattoria-del-lago" target="_blank" rel="noopener" data-i18n="cta.commander">Commander</a>
-    <button class="btn btn-or top-cta" data-open="resa" data-i18n="cta.reserver">Réserver une table</button>
     <button id="burger" class="round" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16M8 12h12M4 16h16"/></svg>
     </button>
@@ -262,7 +260,6 @@
           </div>
           <div class="m-btns">
             <a class="btn btn-cmd" href="https://go.rebornsense.com/order/trattoria-del-lago" target="_blank" rel="noopener" data-i18n="cta.commander">Commander</a>
-            <button class="btn btn-or" data-open="resa" data-i18n="cta.reserver">Réserver une table</button>
           </div>
         </div>
       </div>
@@ -471,8 +468,6 @@
   </section>
 </main>
 
-<!-- Bouton flottant mobile -->
-<button id="fab" class="btn btn-or fixed bottom-4 left-4 right-4 z-40 shadow-2xl" data-open="resa" data-i18n="cta.reserver">Réserver une table</button>
 
 <!-- ============================================================
      MODALE : RÉSERVATION (et demande d'événement)
